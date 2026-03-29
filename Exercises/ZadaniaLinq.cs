@@ -297,18 +297,9 @@ public sealed class ZadaniaLinq
         return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, s => s.Id, z => z.StudentId,
                 (s, z) => new { s.Id, s.Imie, s.Nazwisko, z.OcenaKoncowa })
             .Where(z => z.OcenaKoncowa != null)
-            .GroupBy(z => new { z.Imie, z.Nazwisko })
+            .GroupBy(z => new { z.Id,z.Imie, z.Nazwisko })
             .Select(group => $"{group.Key.Imie} {group.Key.Nazwisko}: {group.Max(x => x.OcenaKoncowa)}");
         
-        //---------------ForMeCreatedWith - Gemini AI-------------------
-        // return DaneUczelni.Studenci
-        //     .Where(s => s.Zapisy.Any(z => z.OcenaKoncowa != null)) // Tylko studenci z ocenami
-        //     .Select(s => new 
-        //     {
-        //         PelneImie = $"{s.Imie} {s.Nazwisko}",
-        //         MaxOcena = s.Zapisy.Max(z => z.OcenaKoncowa)
-        //     })
-        //     .Select(x => $"{x.PelneImie}: {x.MaxOcena}");
     }
 
     /// <summary>
@@ -326,7 +317,24 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        return 
+
+        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy,
+                s => s.Id,
+                z => z.StudentId,
+                (s, z) => new { s.Id, s.Imie, s.Nazwisko, z.CzyAktywny })
+            .Where(z => z.CzyAktywny == true)
+            .GroupBy(z => new { z.Id, z.Imie, z.Nazwisko })
+            // .Where(s => s.Count() > 1)
+            // .Select(s=>$"{s.Key.Imie} {s.Key.Nazwisko} : {s.Count}");
+            .Select(s => 
+                new
+                {
+                    PelneImie = $"{s.Key.Imie} {s.Key.Nazwisko}",
+                    count = s.Count()
+                })
+            .Where(s => s.count>1)
+            .Select(s=>$"{s.PelneImie}: {s.count}");
+            
     }
 
     /// <summary>
@@ -343,7 +351,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych));
+        return DaneUczelni.Przedmioty.Join(DaneUczelni.Zapisy,
+                pr => pr.Id,
+                z => z.PrzedmiotId,
+                (pr, z) => new { pr.Id, pr.Nazwa, pr.DataStartu, z.OcenaKoncowa })
+            .Where(x => x.OcenaKoncowa == null &&
+                        DateTime.Compare(x.DataStartu, new DateTime(2026, 4, 1)) >= 0)
+            .Select(s => $"{s.Nazwa}: {s.OcenaKoncowa}");
+
     }
 
     /// <summary>
