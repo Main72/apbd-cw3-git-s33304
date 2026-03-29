@@ -405,10 +405,7 @@ public sealed class ZadaniaLinq
             })
             .Select(x =>
             {
-                string wynikOceny = x.Oceny.Any() 
-                    ? x.Oceny.Average()?.ToString() ?? "Brak ocen"
-                    : "Brak ocen";
-                
+                string wynikOceny = x.Oceny.Average()?.ToString() ?? "Brak ocen";
                 return $"{x.Imie} {x.Nazwisko}: {wynikOceny}";
             });
 
@@ -427,9 +424,41 @@ public sealed class ZadaniaLinq
     /// GROUP BY s.Miasto
     /// ORDER BY COUNT(*) DESC;
     /// </summary>
-    public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow()
-    {
-        throw Niezaimplementowano(nameof(Wyzwanie04_MiastaILiczbaAktywnychZapisow));
+    public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow(){
+        
+        return DaneUczelni.Studenci
+            .Select(x => new
+            {
+                x.Miasto,
+                LiczbaZapisowStudenta = DaneUczelni.Zapisy
+                    .Count(z => z.StudentId == x.Id && z.CzyAktywny)
+            })
+            .Where(x => x.LiczbaZapisowStudenta > 0)
+            .GroupBy(x=>x.Miasto)
+            .Select(g => new
+            {
+                Miasto = g.Key,
+                LacznaLiczbaZapisow = g.Sum(student => student.LiczbaZapisowStudenta) 
+            })
+            .OrderByDescending(x => x.LacznaLiczbaZapisow)
+            .Select(x => $"{x.Miasto}: {x.LacznaLiczbaZapisow}");
+        
+        // return DaneUczelni.Studenci
+        //     // 1. Łączymy studentów z zapisami
+        //     .Join(DaneUczelni.Zapisy,
+        //         s => s.Id,
+        //         z => z.StudentId,
+        //         (s, z) => new { s.Miasto, z.CzyAktywny })
+        //     // 2. Filtrujemy tylko aktywne zapisy (WHERE)
+        //     .Where(x => x.CzyAktywny)
+        //     // 3. Grupujemy po mieście (GROUP BY)
+        //     .GroupBy(x => x.Miasto)
+        //     // 4. Sortujemy malejąco po liczbie elementów w grupie (ORDER BY COUNT(*) DESC)
+        //     .OrderByDescending(g => g.Count())
+        //     // 5. Formujemy ostateczny wynik (SELECT)
+        //     .Select(g => $"{g.Key}: {g.Count()}");
+        //
+            
     }
 
     private static NotImplementedException Niezaimplementowano(string nazwaMetody)
