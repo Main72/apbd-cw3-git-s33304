@@ -1,0 +1,14 @@
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/bin/Debug/net10.0/LinqConsoleLab.PL
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/bin/Debug/net10.0/LinqConsoleLab.PL.deps.json
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/bin/Debug/net10.0/LinqConsoleLab.PL.runtimeconfig.json
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/bin/Debug/net10.0/LinqConsoleLab.PL.dll
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/bin/Debug/net10.0/LinqConsoleLab.PL.pdb
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.GeneratedMSBuildEditorConfig.editorconfig
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.AssemblyInfoInputs.cache
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.AssemblyInfo.cs
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.csproj.CoreCompileInputs.cache
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.dll
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/refint/LinqConsoleLab.PL.dll
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.pdb
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/LinqConsoleLab.PL.genruntimeconfig.cache
+/home/main72/LinuxFiles/APBD/APBD_CW3/LinqConsoleLab.PL/LinqConsoleLab.PL/obj/Debug/net10.0/ref/LinqConsoleLab.PL.dll
