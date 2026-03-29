@@ -351,14 +351,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych()
     {
-        return DaneUczelni.Przedmioty.Join(DaneUczelni.Zapisy,
+        return DaneUczelni.Przedmioty
+            .Where(pr => pr.DataStartu.Month == 4 && pr.DataStartu.Year == 2026)
+            .Join(DaneUczelni.Zapisy,
                 pr => pr.Id,
                 z => z.PrzedmiotId,
-                (pr, z) => new { pr.Id, pr.Nazwa, pr.DataStartu, z.OcenaKoncowa })
-            .Where(x => x.OcenaKoncowa == null &&
-                        DateTime.Compare(x.DataStartu, new DateTime(2026, 4, 1)) >= 0)
-            .Select(s => $"{s.Nazwa}: {s.OcenaKoncowa}");
-
+                (pr, z) => new { pr.Nazwa, z.OcenaKoncowa })
+            .GroupBy(x => x.Nazwa)
+            .Where(g => g.All(s => s.OcenaKoncowa == null))
+            .Select(g => g.Key);
     }
 
     /// <summary>
