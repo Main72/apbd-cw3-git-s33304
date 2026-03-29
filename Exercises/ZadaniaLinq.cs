@@ -377,7 +377,41 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
+        // return DaneUczelni.Prowadzacy.Join(DaneUczelni.Przedmioty,
+        //         pr => pr.Id,
+        //         p => p.ProwadzacyId,
+        //         (pr, p) => new { pr.Imie, pr.Nazwisko, p.Nazwa, p.Id })
+        //     .Join(DaneUczelni.Zapisy,
+        //         pr => pr.Id,
+        //         z => z.PrzedmiotId,
+        //         (pr, z) => new { pr.Imie, pr.Nazwisko, z.OcenaKoncowa })
+        //     .Where(x => x.OcenaKoncowa != null)
+        //     .GroupBy(x => new { x.Imie, x.Nazwisko })
+        //     .Select(x => $"{x.Key.Imie} {x.Key.Nazwisko}: {x.Average(z => z.OcenaKoncowa)}");
+
+        return DaneUczelni.Prowadzacy
+            .Select(pr => new
+            {
+                pr.Id,
+                pr.Imie,
+                pr.Nazwisko,
+                Oceny = DaneUczelni.Przedmioty
+                    .Where(p => p.ProwadzacyId == pr.Id)
+                    .Join(DaneUczelni.Zapisy,         
+                        p => p.Id, 
+                        z => z.PrzedmiotId, 
+                        (p, z) => z.OcenaKoncowa)
+                    .Where(ocena => ocena != null)     
+            })
+            .Select(x =>
+            {
+                string wynikOceny = x.Oceny.Any() 
+                    ? x.Oceny.Average()?.ToString() ?? "Brak ocen"
+                    : "Brak ocen";
+                
+                return $"{x.Imie} {x.Nazwisko}: {wynikOceny}";
+            });
+
     }
 
     /// <summary>
